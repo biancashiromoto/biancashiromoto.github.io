@@ -6,7 +6,13 @@
       "pt": "Loja fictícia que criei para aprender roteamento com TanStack Router e ver como ele se comporta junto com o TanStack Query.",
       "en": "A mock store I built to learn routing with TanStack Router and see how it works alongside TanStack Query."
     },
-    "tags": ["React", "TypeScript", "TanStack Router", "TanStack Query", "Material UI"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query",
+      "Material UI"
+    ],
     "repoUrl": "https://github.com/biancashiromoto/tanstack-router"
   },
   {
