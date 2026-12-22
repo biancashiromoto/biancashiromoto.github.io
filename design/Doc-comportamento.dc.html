@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Documentação · comportamento e tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050604}
+.doc{box-sizing:border-box;width:100%;padding:56px 64px;background:#050604;color:#bfc3c1;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:1.7}
+h1{margin:0;font-size:28px;color:#fff} h2{margin:0 0 16px;font-size:18px;color:#f0662e}
+p{margin:8px 0 0} section{border-top:1px solid #1d2321;margin-top:40px;padding-top:24px}
+.g{display:grid;column-gap:20px} .g>*{padding:8px 0;border-bottom:1px solid #1d2321;min-width:0} .g>b{color:#8f9996;font-weight:400}
+.g>span{color:#e8e8e8;display:flex;align-items:center;gap:10px}
+i.sw{flex:none;width:28px;height:28px;border-radius:6px;border:1px solid #4a524f}
+code{font:inherit;color:#35b5c9}
+pre{margin:0;padding:20px;background:#121514;border-radius:16px;color:#e8e8e8;font:inherit;white-space:pre-wrap}
+</style>
+</helmet>
+<div class="doc"><h1>Documentação · comportamento e tokens</h1><p>Estados, layout, animações, o que falta resolver no desenvolvimento e os tokens em CSS.</p><section><h2>Estados</h2><div class="g" style="grid-template-columns:1.2fr 1fr 1fr 1.2fr"><b>Componente</b><b>Padrão</b><b>Hover e foco</b><b>Ativo / aberto</b><span>Ícones e CV</span><span>branco</span><span>texto ciano</span><span>—</span><span>Seletor PT | EN</span><span>#e8e8e8</span><span>texto ciano</span><span>laranja, 700, sublinhado 2px</span><span>Abas</span><span>#8f9996</span><span>borda inferior ciano</span><span>texto branco, borda laranja</span><span>Título de projeto (+ / −)</span><span>sinal laranja</span><span>texto e sinal ciano</span><span>sinal −</span><span>“como funciona”</span><span>#bfc3c1</span><span>ciano</span><span>sinal −</span><span>Link do repositório</span><span>branco, sublinhado</span><span>ciano</span><span>—</span><span>Link do rodapé</span><span>branco</span><span>ciano, sublinhado</span><span>—</span><span>Seta de próxima seção</span><span>laranja</span><span>ciano</span><span>—</span></div><p>Foco por teclado em todo link e botão: contorno de 2px ciano, afastado 3px. Hover só em <code>@media (hover: hover)</code>.</p></section><section><h2>Estado inicial</h2><div class="g" style="grid-template-columns:260px 1fr"><b>Elemento</b><b>Estado inicial</b><span>Primeiro projeto</span><span>aberto</span><span>Segundo projeto</span><span>fechado</span><span>Abas</span><span>“novo recebimento” selecionada</span><span>“como funciona”</span><span>fechado</span></div></section><section><h2>Idioma</h2><div class="g" style="grid-template-columns:260px 1fr"><b>Regra</b><b>Comportamento</b><span>Primeira visita</span><span>Segue o idioma do navegador: português para pt, inglês para os demais.</span><span>Escolha manual no PT | EN</span><span>Fica salva e tem prioridade nas próximas visitas.</span></div></section><section><h2>Meta de acessibilidade</h2><p>WCAG 2.2 nível AA.</p></section><section><h2>Stack</h2><p>Vite, React 19, TypeScript, SCSS, Vitest e GitHub Pages.</p></section><section><h2>Layout e responsividade</h2><div class="g" style="grid-template-columns:260px 1fr"><b>Regra</b><b>Valor</b><span>Ponto de quebra</span><span>53.75rem (860px), por container query (@container)</span><span>Até 53.75rem (860px)</span><span>uma coluna; diagrama vertical, sem setas; abas com 0.875rem (14px) e gap 1rem (16px); bio sem o traço</span><span>Telas</span><span>altura mínima 100svh, scroll-snap y proximity</span><span>Primeira tela</span><span>100svh − 3.75rem (60px) (seletor), scroll-margin-top 3.75rem (60px)</span><span>Última tela</span><span>100svh − 3.3125rem (53px) (rodapé)</span><span>Ordem no desktop</span><span>hero com bio e computador → projetos → trajetória</span><span>Ordem no mobile</span><span>hero com computador → bio → projetos → trajetória</span><span>Trajetória</span><span>acima de 53.75rem (860px): 4 colunas, da mais antiga à atual; até 53.75rem (860px): lista, da atual à mais antiga, inclusive os cargos</span><span>Ordem no HTML</span><span>igual à da tela: duas listas, a inativa com display:none; sem column-reverse nem order</span></div></section><section><h2>Pontos de quebra</h2><div class="g" style="grid-template-columns:420px 1fr"><b>Consulta</b><b>Regra</b><span><code>@container (max-width:53.75rem (860px))</code></span><span>Conteúdo em uma coluna. Vídeo e registro centralizados, máx. 18rem.</span><span><code>@media (min-width:37.5rem (600px)) and (max-width:53.75rem (860px)) and (orientation:portrait)</code></span><span>Tablet retrato: margem lateral de 4.5rem (72px); vídeo de 16.25rem (260px) ao lado da tabela (registro até 26.25rem (420px)); abas 1rem (16px); hero centralizado na altura.</span><span><code>@media (min-width:53.8125rem (861px)) and (max-height:56.25rem (900px))</code></span><span>Computador com máx. 23vh.</span><span><code>@media (min-width:53.8125rem (861px)) and (max-width:74.9375rem (1199px)) and (max-height:56.25rem (900px))</code></span><span>Tablet paisagem: hero centralizado; projetos com gap 0.75rem (12px); vídeo de 14.5rem (232px); seta com margem de 1.5rem (24px).</span><span><code>@media (min-width:75rem (1200px)) and (max-height:56.25rem (900px))</code></span><span>Desktop baixo: topo do hero 3rem (48px) e computador com máx. 20vh.</span><span><code>@media (min-width:100rem (1600px)) and (min-height:56.3125rem (901px))</code></span><span>Widescreen: hero centralizado na altura.</span></div><p>O mesmo bloco de CSS está em todas as telas. As regras de tablet paisagem vêm depois da regra de 23vh.</p></section><section><h2>Semântica e leitor de tela</h2><div class="g" style="grid-template-columns:260px 1fr"><b>Elemento</b><b>Marcação</b><span>Link CV (topo e rodapé)</span><span>texto visível “CV”; aria-label “CV (currículo)” em PT e “CV (resume)” em EN</span><span>Status do registro</span><span>role=&quot;status&quot; sempre presente, oculto visualmente; só ele é anunciado. A linha visível tem aria-hidden</span><span>Campos do registro</span><span>dl com dt e dd</span><span>Lista de pendências</span><span>ul com li e role=&quot;list&quot;</span><span>Setas</span><span>aria-label com o destino: “Ir para Projetos”, “Ir para Minha trajetória”; no celular, a primeira é “Ir para Sobre mim”</span></div></section><section><h2>Animações</h2><div class="g" style="grid-template-columns:260px 1fr"><b>Animação</b><b>Especificação</b><span>Digitação do nome</span><span>1.8s, steps(16), atraso 0.4s, uma vez</span><span>Cursor</span><span>5px ciano; pisca 1s, 4 vezes</span><span>Entrada do registro</span><span>0.5s ease, atraso 0.35s, sobe 0.5rem (8px)</span><span>Hover e foco</span><span>transição de 0.2s</span><span>Próxima seção</span><span>rolagem suave</span><span>Movimento reduzido</span><span>prefers-reduced-motion desliga tudo acima</span></div></section><section><h2>Pendências para o desenvolvimento</h2><ul style="margin:0;padding-left:20px;color:#e8e8e8"><li>Atualizar o atributo lang da página e o título da aba ao trocar PT | EN.</li><li>Dar ao vídeo um controle de pausa e uma descrição em texto.</li><li>Escrever o texto alternativo da foto.</li><li>Usar um só HTML responsivo para todos os tamanhos.</li><li>Trocar os textos e imagens provisórios (lorem ipsum).</li><li>Testar com leitor de tela e com zoom de 200%.</li><li>Rolar a própria página em vez de uma div interna.</li><li>Usar um link direto para o PDF do currículo.</li><li>Apontar os links do GitHub para os repositórios reais.</li></ul></section><section><h2>Tokens em CSS</h2><pre>:root {
+  --color-bg: #050604;
+  --color-surface: #121514;
+  --color-surface-chip: #151a18;
+  --color-divider: #1d2321;
+  --color-border: #252c2a;
+  --color-track: #2a302e;
+  --color-connector: #4a524f;
+  --color-text-strong: #ffffff;
+  --color-text-soft: #e8e8e8;
+  --color-text: #bfc3c1;
+  --color-text-meta: #a3ada9;
+  --color-text-muted: #8f9996;
+  --color-accent: #f0662e;
+  --color-interactive: #35b5c9;
+
+  --font-mono: &quot;JetBrains Mono&quot;, ui-monospace, monospace;
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-md: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem; /* 20px */
+  --font-size-xl: 1.5rem; /* 24px, h3 de projeto */
+  --font-size-2xl: 1.75rem; /* 28px, h2 de seção */
+  --font-size-name: clamp(1.375rem, 7.2cqw, 2.125rem); /* desktop: clamp(1.5rem, 8.5cqw, 2.125rem) */
+
+  --radius-focus: 0.25rem; /* 4px */
+  --radius-chip: 0.5rem; /* 8px */
+  --radius-node: 0.5rem; /* 8px */
+  --radius-media: 1rem; /* 16px */
+
+  --space-2xs: 0.25rem; /* 4px */
+  --space-xs: 0.5rem; /* 8px */
+  --space-sm: 0.75rem; /* 12px */
+  --space-md: 1rem; /* 16px */
+  --space-lg: 1.5rem; /* 24px */
+  --space-xl: 2rem; /* 32px */
+  --space-2xl: 3rem; /* 48px */
+
+  --size-content: 48rem; /* 768px */
+  --size-margin: 1.5rem; /* 24px */
+  --size-touch: 2.75rem; /* 44px */
+  --duration-hover: 0.2s;
+}</pre></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
