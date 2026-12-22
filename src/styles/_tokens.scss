@@ -44,7 +44,8 @@
 
   // Medidas
   --size-content: 48rem;
-  // Topo no computador: cresce com a tela para a bio não ficar estreita e alta demais.
+  // Primeira tela no computador (só ela; o resto da página segue --size-content):
+  // cresce com a tela para a bio não ficar estreita e alta demais.
   --size-content-wide: clamp(48rem, 85vw, 80rem);
   // Teto da coluna da bio (≈ 60 caracteres por linha a 1.125rem).
   --size-bio: 42rem;

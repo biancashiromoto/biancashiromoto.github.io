@@ -15,19 +15,22 @@
 }
 
 .main {
-  max-width: var(--size-content-wide);
+  max-width: var(--size-content);
   margin: 0 auto;
   padding: 0 var(--size-margin);
 }
 
 // Computador: nome + bio lado a lado, notebook abaixo (ordem do DOM = ordem de leitura;
-// só o notebook, decorativo, muda de lugar). A primeira tela tem altura fixa: intro e bio
-// ficam no tamanho natural e o notebook encolhe para caber no que sobra, até o tamanho
-// máximo dele. Quando sobra altura, o conjunto fica centralizado na vertical.
+// só o notebook, decorativo, muda de lugar). A primeira tela é mais larga que o resto da
+// página e tem altura fixa: intro e bio ficam no tamanho natural e o notebook encolhe para
+// caber no que sobra, entre 5.625rem e o tamanho máximo dele. Se nem assim couber, a tela
+// cresce (min-height: min-content). Quando sobra altura, o conjunto fica centralizado.
 .top {
+  --first-width: min(var(--size-content-wide), 100cqw - 2 * var(--size-margin));
+
   display: grid;
   grid-template-columns: auto minmax(0, var(--size-bio));
-  grid-template-rows: auto minmax(0, var(--size-laptop));
+  grid-template-rows: auto minmax(5.625rem, var(--size-laptop));
   align-content: center;
   grid-template-areas:
     "intro bio"
@@ -36,8 +39,10 @@
   // Sem espaço extra: a própria imagem do notebook já tem fundo escuro acima dele.
   row-gap: 0;
   align-items: center;
+  width: var(--first-width);
   height: calc(100svh - var(--size-bar));
-  margin-inline: calc(-1 * var(--space-lg));
+  min-height: min-content;
+  margin-inline: calc(50% - var(--first-width) / 2);
   padding-bottom: var(--space-lg);
   scroll-snap-align: start;
 }
@@ -77,6 +82,7 @@
 
   .top {
     display: block;
+    width: auto;
     height: auto;
     min-height: 0;
     margin-inline: 0;

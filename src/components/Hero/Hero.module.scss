@@ -85,7 +85,7 @@
   width: 100%;
   max-width: 35rem;
   height: 100%;
-  min-height: 0;
+  min-height: 5.625rem;
   margin: 0 auto;
   object-fit: contain;
   mix-blend-mode: lighten;
@@ -96,6 +96,7 @@
   .laptop {
     width: auto;
     height: auto;
+    min-height: 0;
     max-width: min(100%, 35rem);
     max-height: 30vh;
   }
@@ -109,6 +110,7 @@
   .laptop {
     width: auto;
     height: auto;
+    min-height: 0;
     max-width: min(100%, 35rem);
     max-height: 30vh;
   }
