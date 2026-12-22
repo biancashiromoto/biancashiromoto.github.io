@@ -1,17 +1,14 @@
 <!--
 Sync Impact Report
-- Version change: (template) → 1.0.0
-- Modified principles: n/a (primeira versão; placeholders do template substituídos)
-- Added principles:
-  I. Spec antes do código (INEGOCIÁVEL)
-  II. Stack fixa e dependências justificadas
-  III. Acessibilidade WCAG 2.2 AA verificável
-  IV. Design minimalista guiado pelo protótipo V2
-  V. Simplicidade
-  VI. Privacidade (INEGOCIÁVEL)
-  VII. Branch sem deploy (INEGOCIÁVEL)
-  VIII. Projeto do zero (INEGOCIÁVEL)
-- Added sections: Restrições técnicas e fontes de verdade; Fluxo de trabalho e portões de qualidade
+- Version change: 1.0.0 → 1.1.0 (MINOR: orientação ampliada; nada que era conforme deixa de ser)
+- Modified principles:
+  VI. Privacidade (INEGOCIÁVEL): exceção explícita para telefone dentro dos PDFs do currículo
+- Modified sections:
+  Restrições técnicas e fontes de verdade: novas dependências pré-aprovadas (eslint, prettier,
+    husky, @vitest/coverage-v8, plugins de ESLint) e subseção "Qualidade de código"
+  Fluxo de trabalho e portões de qualidade: lint, formatação, tipos e cobertura de 80% como
+    condições para concluir feature
+- Added sections: nenhuma
 - Removed sections: nenhuma
 - Templates (.specify/templates/*): não alterados; leem a constituição em tempo de execução
 - Follow-up TODOs:
@@ -96,6 +93,9 @@ benefício para quem visita.
   contato).
 - Proibido em qualquer lugar (site, repositório, specs, testes, capturas, vídeos, commits):
   telefone, endereços IP, URLs de webhook, IDs internos, tokens, chaves e segredos.
+- Única exceção: o telefone da dona é permitido somente dentro dos PDFs do currículo (PT e
+  EN) servidos pelo site. MUST NOT aparecer em nenhum outro lugar (páginas, código, specs,
+  testes, commits). Os PDFs continuam sem os demais itens proibidos.
 - Exemplos, demos, capturas de tela e vídeos MUST usar apenas dados fictícios.
 - Toda tarefa que adiciona mídia ou dados de exemplo MUST incluir a verificação desses
   itens.
@@ -129,8 +129,19 @@ do código antigo.
 - **Dependências pré-aprovadas** (não exigem justificativa no plano): as da stack (`vite`,
   `@vitejs/plugin-react`, `react`, `react-dom`, `typescript`, `sass`, `vitest`, os tipos
   `@types/react` e `@types/react-dom`); para testes, `@testing-library/react`, `jsdom`
-  (ambiente DOM do Vitest), `vitest-axe` / `axe-core`, `@playwright/test` e
-  `@axe-core/playwright`.
+  (ambiente DOM do Vitest), `vitest-axe` / `axe-core`, `@playwright/test`,
+  `@axe-core/playwright` e `@vitest/coverage-v8`; para qualidade de código, `eslint`,
+  `prettier`, `husky` e os plugins de ESLint necessários para React, TypeScript e
+  acessibilidade em JSX (ex.: `typescript-eslint`, `eslint-plugin-react-hooks`,
+  `eslint-plugin-jsx-a11y`). O `plan.md` lista quais plugins entram e por quê.
+- **Qualidade de código**:
+  - Prettier com a configuração padrão (sem regras customizadas).
+  - Husky: o `pre-commit` roda lint e checagem de formatação; o `pre-push` roda checagem de
+    tipos e os testes do Vitest com cobertura. Os ganchos MUST NOT ser pulados
+    (`--no-verify`) sem pedido explícito da dona.
+  - Cobertura mínima de 80% no Vitest (linhas, ramos, funções e instruções). Testes MUST
+    verificar comportamento observável; testes que só executam código para subir a
+    cobertura, sem verificar resultado, MUST NOT ser escritos.
 - **Fontes de verdade, em ordem de prioridade**: esta constituição → spec aprovada da
   feature → protótipo V2 (`design/`).
 - **Idiomas**: português e inglês. Primeira visita segue o idioma do navegador (pt →
@@ -148,6 +159,8 @@ Uma feature só é considerada concluída quando:
 
 - cada tarefa entrega código com testes (escrever testes antes não é obrigatório);
 - `vitest` e Playwright passam, incluindo as verificações de axe;
+- a cobertura do Vitest é de pelo menos 80%;
+- lint, checagem de formatação e checagem de tipos terminam sem erros;
 - o build estático do Vite termina sem erro e sem aviso de tipo do TypeScript;
 - o roteiro manual de acessibilidade está preenchido;
 - a checagem de privacidade (princípio VI) foi feita;
@@ -166,4 +179,4 @@ Uma feature só é considerada concluída quando:
 - Cada `plan.md` MUST incluir a checagem de conformidade com todos os princípios; o
   `/speckit-analyze` trata violação desta constituição como problema crítico.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
+**Version**: 1.1.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
