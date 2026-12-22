@@ -1,6 +1,6 @@
 # Protótipo V2 (referência)
 
-Cópia do protótipo feito no Claude Design, versão 1797958573-c3cb, baixada em 22/12/2026.
+Cópia do protótipo feito no Claude Design, versão 1797969472-49ee, baixada em 22/12/2026.
 
 ## Como usar
 

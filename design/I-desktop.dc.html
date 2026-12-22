@@ -16,34 +16,22 @@ body{margin:0;background:#050604}
 .repo{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--space-sm);min-height:44px;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .repo:hover{color:#35b5c9}
 .head{font:inherit;width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);background:transparent;border:0;padding:0;color:inherit;text-align:left;cursor:pointer}
-.shot{box-sizing:border-box;width:100%;max-width:640px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#121514;border-radius:16px;color:#8f9996;font-size:14px}
+.shot{box-sizing:border-box;width:100%;max-width:640px;margin-inline:auto;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#121514;border-radius:16px;color:#8f9996;font-size:14px}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.tags li{padding:var(--space-2xs) var(--space-xs);background:#151a18;border-radius:8px;font-size:14px;color:#bfc3c1}
 .screens{height:100vh;height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;scrollbar-width:thin;scrollbar-color:#2a302e #050604}
 .screen{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start}
 .next{flex:none;align-self:center;margin-top:auto;margin-bottom:var(--space-2xl);width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer}
 .laptop{display:block;width:auto;height:auto;max-width:min(100%,560px);max-height:30vh;margin:0 auto;mix-blend-mode:lighten}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xl);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-xl) 0;align-items:center}
+.hero>div:first-child{padding-right:var(--space-xl)}
+.hero{margin-inline:calc(-1 * var(--space-lg))}
 .bio{text-align:left;border-left:2px solid;padding-left:var(--space-xl)}
-.demo{display:grid;grid-template-columns:288px minmax(0,420px);gap:var(--space-2xl);align-items:start}
-.video{box-sizing:border-box;width:100%;max-width:288px;aspect-ratio:4/5;justify-self:center;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--space-md);background:#121514;border-radius:16px;color:#8f9996;font-size:14px}
-.late{animation:in .5s ease both .35s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.late{animation:none}}
-.tabs{display:flex;flex-wrap:wrap;column-gap:var(--space-lg);row-gap:var(--space-2xs)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rec{position:relative;min-width:0;max-width:420px;width:100%}
-.flow{display:flex;align-items:center}
-.wire{flex:none;width:28px;height:2px;background:#8f9996}
-.row{display:flex;align-items:center;gap:var(--space-sm)}
 @container (max-width:860px){
 .hero{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+.hero>div:first-child{padding-right:0}
+.hero{margin-inline:0}
 .bio{border-left:0;padding-left:0}
-.flow{flex-direction:column;align-items:stretch}
-.wire{width:2px;height:20px;align-self:center}
-.row{flex-direction:column;align-items:stretch;gap:0}
-.demo{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}
-.arrow{display:none}
-.tabs{column-gap:var(--space-md)}
-.tabs button{font-size:14px !important}
 }
 .foot{display:flex;justify-content:center;align-items:center;gap:var(--space-sm);font-size:14px}
 .foot span{color:#8f9996}
@@ -93,26 +81,16 @@ body{margin:0;background:#050604}
 .next:focus-visible path{stroke:#35b5c9}
 @media (hover:hover){.next:hover path{stroke:#35b5c9}}
 @media (prefers-reduced-motion:reduce){.next path{transition:none}}
-.head span,button[aria-expanded]:not(.head){transition:color .2s}
-.tabs button{transition:border-color .2s}
-.head:focus-visible span,button[aria-expanded]:not(.head):focus-visible,button[aria-expanded]:not(.head):focus-visible span{color:#35b5c9 !important}
-.tabs button[aria-pressed="false"]:focus-visible{border-bottom-color:#35b5c9 !important}
-@media (hover:hover){.head:hover span,button[aria-expanded]:not(.head):hover,button[aria-expanded]:not(.head):hover span{color:#35b5c9 !important}
-.tabs button[aria-pressed="false"]:hover{border-bottom-color:#35b5c9 !important}}
-@media (prefers-reduced-motion:reduce){.head span,.tabs button,button[aria-expanded]{transition:none}}
+.head span,button[aria-expanded]:not(.head):not(.ico){transition:color .2s}
+.head:focus-visible span,button[aria-expanded]:not(.head):not(.ico):focus-visible,button[aria-expanded]:not(.head):not(.ico):focus-visible span{color:#35b5c9 !important}
+@media (hover:hover){.head:hover span,button[aria-expanded]:not(.head):not(.ico):hover,button[aria-expanded]:not(.head):not(.ico):hover span{color:#35b5c9 !important}}
+@media (prefers-reduced-motion:reduce){.head span,button[aria-expanded]{transition:none}}
 /* responsivo: mesmo bloco em todas as telas */
-@container (max-width:860px){.demo{grid-template-columns:minmax(0,18rem);justify-content:center}.demo .video,.demo .rec{max-width:18rem}}
 /* tablet retrato */
 @media (min-width:600px) and (max-width:860px) and (orientation:portrait){
 .screen.first>.hero{margin-top:auto}
 .screens>div{padding:0 calc(var(--space-2xl) + var(--space-lg)) !important}
 .hero{padding:var(--space-lg) 0 !important}
-.demo{grid-template-columns:260px minmax(0,1fr);gap:var(--space-xl)}
-.video{max-width:260px}
-.tabs{column-gap:var(--space-lg)}
-.tabs button{font-size:16px !important}
-.demo{justify-content:normal}
-.demo .rec{max-width:420px}
 }
 /* tela baixa e larga */
 @media (min-width:861px) and (max-height:900px){.laptop{max-height:23vh}}
@@ -122,20 +100,40 @@ body{margin:0;background:#050604}
 .hero{padding:var(--space-md) 0 !important}
 .screen>section:not(.hero):not(.tl){gap:var(--space-sm) !important;padding:var(--space-md) 0 !important}
 .screen>section:not(.hero):not(.tl)>sc-if>div,.screen>section:not(.hero):not(.tl)>div{row-gap:var(--space-sm) !important}
-.demo{grid-template-columns:232px minmax(0,420px)}
-.video{max-width:232px}
 .next{margin-bottom:var(--space-lg)}
 }
 /* desktop baixo, ex. 1280x800 */
 @media (min-width:1200px) and (max-height:900px){.screen.first>.hero{padding-top:var(--space-2xl) !important}.laptop{max-height:20vh}}
 /* widescreen */
 @media (min-width:1600px) and (min-height:901px){.screen.first>.hero{margin-top:auto}}
+.ico{position:relative}
+.tip{position:absolute;bottom:calc(100% + var(--space-2xs));left:50%;transform:translateX(-50%);z-index:2;padding:var(--space-2xs) var(--space-xs);background:#151a18;border-radius:8px;color:#fff;font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap;visibility:hidden}
+.tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--space-2xs)}
+.ico:focus-visible .tip{visibility:visible}
+@media (hover:hover){.ico:hover .tip{visibility:visible}}
+.ico .tip.off{visibility:hidden}
+.cvw{position:relative;display:inline-flex}
+.cvw>button{background:none;border:0;cursor:pointer;font-family:inherit;gap:var(--space-2xs)}
+.caret{font-size:14px}
+.menu{position:absolute;top:calc(100% + var(--space-2xs));left:0;z-index:3;list-style:none;margin:0;padding:var(--space-2xs) 0;min-width:10rem;background:#151a18;border:1px solid #1d2321;border-radius:8px}
+@media (max-width:599px){.menu{min-width:0 !important}.menu a{padding:0 var(--space-sm) !important}}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 var(--space-md);color:#e8e8e8;text-decoration:none;font-size:16px;font-weight:400;white-space:nowrap}
+.menu a:focus-visible{color:#35b5c9;outline:2px solid #35b5c9;outline-offset:-2px}
+@media (hover:hover){.menu a:hover{color:#35b5c9}}
+.screens{scroll-padding-top:60px}
+.screen.first{scroll-margin-top:0 !important}
+.screen:not(.first){min-height:calc(100vh - 60px) !important;min-height:calc(100svh - 60px) !important}
+.bar.pinned{position:sticky;top:0;z-index:5;background:#050604;box-shadow:0 1px 0 #1d2321}
+.foot{flex-wrap:wrap}
+.foot a{overflow-wrap:anywhere}
+@media (max-width:599px){.foot{row-gap:0}.foot a[href^="mailto"]{flex-basis:100%}.foot span:last-of-type{display:none}}
+.tip{display:inline-flex;align-items:center;gap:var(--space-2xs)}
 </style>
 </helmet>
 <div class="screens" lang="{{ docLang }}" style="container-type: inline-size; background: #050604; color: #bfc3c1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; line-height: 1.8">
 <div style="max-width: 768px; margin: 0 auto; padding: 0 var(--space-lg)">
 
-<header style="display: flex; justify-content: center; padding-top: var(--space-md)">
+<header class="bar {{ barClass }}" style="display: flex; justify-content: center; padding-top: var(--space-md)">
 <div class="langs" role="group" aria-label="{{ langLabel }}">
 <button type="button" lang="pt-BR" onClick="{{ setPt }}" aria-pressed="{{ pt }}" aria-label="Português (PT)">PT</button>
 <span aria-hidden="true">|</span>
@@ -151,9 +149,9 @@ body{margin:0;background:#050604}
 <h1 style="margin: 0; font-size: clamp(24px, 8.5cqw, 34px); line-height: 1.3; color: #fff"><span class="typing"><span>Bianca Shiromoto</span></span></h1>
 <p style="margin: 0; font-size: 20px; font-weight: 700; color: {{ accent }}"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">Desenvolvedora Front-end</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Front-end Developer</sc-if></p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm)">
-<a class="ico" href="https://github.com/biancashiromoto" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 28px; height: 28px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg></a>
-<a class="ico" href="https://www.linkedin.com/in/bshiromoto/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 448 512" style="width: 28px; height: 28px; fill: currentColor"><path d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"></path></svg></a>
-<a class="ico" href="https://drive.google.com/drive/folders/19pl7eV91_RF0g679ZTmB1W28aEshIJCO?usp=sharing" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none; font-size: 20px; font-weight: 700" aria-label="{{ cvName }}">CV</a>
+<a class="ico" href="https://github.com/biancashiromoto" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none" aria-label="{{ ghName }}" onMouseEnter="{{ tipOn }}" onFocus="{{ tipOn }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 28px; height: 28px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg><span class="tip {{ tipClass }}" aria-hidden="true">GitHub<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></a>
+<a class="ico" href="https://www.linkedin.com/in/bshiromoto/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none" aria-label="{{ liName }}" onMouseEnter="{{ tipOn }}" onFocus="{{ tipOn }}"><svg aria-hidden="true" viewBox="0 0 448 512" style="width: 28px; height: 28px; fill: currentColor"><path d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"></path></svg><span class="tip {{ tipClass }}" aria-hidden="true">LinkedIn<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></a>
+<span class="cvw"><button type="button" class="ico" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); color: #fff; text-decoration: none; font-size: 20px; font-weight: 700" aria-label="{{ cvName }}" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" onMouseEnter="{{ tipOn }}" onFocus="{{ tipOn }}">CV<span class="caret" aria-hidden="true">▾</span><span class="tip {{ cvTipClass }}" aria-hidden="true">{{ cvTip }}</span></button><sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><ul class="menu" role="list"><li><a href="https://drive.google.com/drive/folders/19pl7eV91_RF0g679ZTmB1W28aEshIJCO?usp=sharing" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="https://drive.google.com/drive/folders/19pl7eV91_RF0g679ZTmB1W28aEshIJCO?usp=sharing" lang="en" hreflang="en">English</a></li></ul></sc-if></span>
 </div>
 </div>
 <div class="bio" style="border-color: {{ accent }}; display: flex; flex-direction: column; gap: var(--space-md); font-size: 18px; line-height: 1.9; min-width: 0">
@@ -167,27 +165,9 @@ body{margin:0;background:#050604}
 <div class="screen" data-screen="">
 <section style="display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-lg) 0 var(--space-lg); width: 100%; max-width: 768px; margin: 0 auto">
 <h2 style="margin: 0; font-size: 28px; color: #fff">{{ h }}</h2>
-<div style="border-top: 1px solid #1d2321; padding-top: var(--space-md)"><h3 style="margin: 0; font-size: 24px; line-height: 1.4; color: #fff"><button type="button" class="head" onClick="{{ toggleP1 }}" aria-expanded="{{ p1 }}"><span>{{ title }}</span><span aria-hidden="true" style="color: {{ accent }}">{{ sign1 }}</span></button></h3><p style="margin: var(--space-xs) 0 0; max-width: 70ch">{{ desc }}</p><a class="repo" href="https://github.com/biancashiromoto" aria-label="{{ gh1 }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg>{{ gh }}</a></div>
-<sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--space-lg)">
-<p style="margin: 0; max-width: 70ch; color: #8f9996"><span style="color: {{ accent }}">{{ whyH }}:</span> {{ why }}</p>
-<div class="tabs"><button type="button" onClick="{{ pick1 }}" aria-pressed="{{ ex1 }}" style="font: inherit; min-height: 44px; padding: 0 2px; background: transparent; border: 0; border-bottom: 2px solid {{ u1 }}; color: {{ c1 }}; cursor: pointer">{{ t1 }}</button><button type="button" onClick="{{ pick2 }}" aria-pressed="{{ ex2 }}" style="font: inherit; min-height: 44px; padding: 0 2px; background: transparent; border: 0; border-bottom: 2px solid {{ u2 }}; color: {{ c2 }}; cursor: pointer">{{ t2 }}</button><button type="button" onClick="{{ pick3 }}" aria-pressed="{{ ex3 }}" style="font: inherit; min-height: 44px; padding: 0 2px; background: transparent; border: 0; border-bottom: 2px solid {{ u3 }}; color: {{ c3 }}; cursor: pointer">{{ t3 }}</button></div>
-<div class="demo"><div class="video" role="img" aria-label="{{ video }}">{{ video }}</div><div class="rec"><span class="sr" role="status">{{ status }}</span><sc-if value="{{ ex1 }}" hint-placeholder-val="{{ true }}"><div><p style="margin: 0 0 var(--space-sm); font-size: 14px; color: #8f9996">{{ rec }}</p><div class="late"><p aria-hidden="true" style="margin: 0 0 var(--space-xs); font-size: 14px; color: {{ accent }}">{{ new }}</p><dl style="margin: 0"><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kC }}</dt><dd style="margin: 0; color: #fff">Aurora</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kV }}</dt><dd style="margin: 0; color: #fff">{{ v450 }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kD }}</dt><dd style="margin: 0; color: #fff">{{ d12 }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kM }}</dt><dd style="margin: 0; color: #fff">{{ month }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kS }}</dt><dd style="margin: 0; color: #fff">{{ pend }}</dd></div></dl></div></div></sc-if><sc-if value="{{ ex2 }}" hint-placeholder-val="{{ false }}"><div><p style="margin: 0 0 var(--space-sm); font-size: 14px; color: #8f9996">{{ cal }}</p><div class="late"><p aria-hidden="true" style="margin: 0 0 var(--space-xs); font-size: 14px; color: {{ accent }}">{{ marked }}</p><dl style="margin: 0"><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kB }}</dt><dd style="margin: 0; color: #fff">Internet</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kV }}</dt><dd style="margin: 0; color: #fff">{{ v120 }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kDue }}</dt><dd style="margin: 0; color: #fff">{{ d10 }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kS }}</dt><dd style="margin: 0; color: {{ accent }}; font-weight: 700">{{ billPaid }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kP }}</dt><dd style="margin: 0; color: #fff">{{ d09 }}</dd></div><div style="display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><dt style="color: #8f9996">{{ kR }}</dt><dd style="margin: 0; color: #fff">{{ removed }}</dd></div></dl></div></div></sc-if><sc-if value="{{ ex3 }}" hint-placeholder-val="{{ false }}"><div><p style="margin: 0 0 var(--space-sm); font-size: 14px; color: #8f9996">{{ rec }}</p><div class="late"><p aria-hidden="true" style="margin: 0 0 var(--space-xs); font-size: 14px; color: {{ accent }}">{{ found }}</p><ul role="list" style="margin: 0; padding: 0; list-style: none"><li style="display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><span style="color: #fff">Aurora</span><span>{{ v450 }}</span><span style="color: {{ accent }}; min-width: 9ch; text-align: right">{{ pend }}</span></li><li style="display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><span style="color: #fff">Horizonte</span><span>{{ v300 }}</span><span style="color: {{ accent }}; min-width: 9ch; text-align: right">{{ pend }}</span></li><li style="display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid #1d2321"><span style="color: #fff">Ipê</span><span>{{ v520 }}</span><span style="color: {{ accent }}; min-width: 9ch; text-align: right">{{ pend }}</span></li></ul></div></div></sc-if></div></div>
-<p style="margin: 0; font-size: 14px; color: #8f9996">{{ note }}</p>
-<div style="border-top: 1px solid #1d2321"><button type="button" onClick="{{ toggleHow }}" aria-expanded="{{ open }}" style="font: inherit; font-size: 14px; min-height: 44px; display: flex; gap: var(--space-sm); align-items: center; background: transparent; border: 0; padding: 0; color: #bfc3c1; cursor: pointer"><span aria-hidden="true" style="color: {{ accent }}">{{ sign }}</span>{{ how }}</button>
-<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: var(--space-md); padding-top: var(--space-sm)"><div class="flow" role="group" aria-label="{{ flowLabel }}" style="font-size: 14px; line-height: 1.6">
-<div style="flex: none; border: 1px solid {{ accent }}; border-radius: 8px; padding: var(--space-sm) var(--space-md); color: #fff; text-align: center"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">Mensagem no<br>WhatsApp</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">WhatsApp<br>message</sc-if></div>
-<span class="wire" aria-hidden="true"></span>
-<div style="flex: none; border: 1px solid #4a524f; border-radius: 8px; padding: var(--space-sm) var(--space-md); color: #fff; text-align: center"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">n8n reage, busca<br>dados e decide</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">n8n reacts, loads<br>data and routes</sc-if></div>
-<span class="wire" aria-hidden="true"></span>
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-sm); border-left: 2px solid #8f9996; padding-left: var(--space-sm)">
-<div class="row"><span style="flex: 1; background: #151a18; border-radius: 8px; padding: var(--space-xs) var(--space-sm)"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">novo recebimento</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">new income</sc-if></span><span class="arrow" aria-hidden="true" style="color: {{ accent }}">→</span><span style="flex: 1.6; border: 1px solid #252c2a; border-radius: 8px; padding: var(--space-xs) var(--space-sm); color: #fff"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">IA extrai os dados → Notion</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">AI extracts the data → Notion</sc-if></span></div>
-<div class="row"><span style="flex: 1; background: #151a18; border-radius: 8px; padding: var(--space-xs) var(--space-sm)"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">conta paga</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">bill paid</sc-if></span><span class="arrow" aria-hidden="true" style="color: {{ accent }}">→</span><span style="flex: 1.6; border: 1px solid #252c2a; border-radius: 8px; padding: var(--space-xs) var(--space-sm); color: #fff"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">marcada como paga no Google Calendar</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">marked as paid in Google Calendar</sc-if></span></div>
-<div class="row"><span style="flex: 1; background: #151a18; border-radius: 8px; padding: var(--space-xs) var(--space-sm)"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">consulta</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">question</sc-if></span><span class="arrow" aria-hidden="true" style="color: {{ accent }}">→</span><span style="flex: 1.6; border: 1px solid #252c2a; border-radius: 8px; padding: var(--space-xs) var(--space-sm); color: #fff"><sc-if value="{{ pt }}" hint-placeholder-val="{{ true }}">resposta no próprio grupo</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">answer in the same group</sc-if></span></div>
-</div>
-</div><p style="margin: 0; font-size: 14px; color: #8f9996">n8n · Evolution API · Gemini · Notion · Google Calendar</p></div></sc-if></div>
-</div>
-</sc-if>
-<article style="display: flex; flex-direction: column; gap: var(--space-md); border-top: 1px solid #1d2321; padding-top: var(--space-md)"><div style="display: flex; flex-direction: column"><h3 style="margin: 0; font-size: 24px; line-height: 1.4; color: #fff"><button type="button" class="head" onClick="{{ toggleP2 }}" aria-expanded="{{ p2 }}"><span>Lorem ipsum dolor sit amet</span><span aria-hidden="true" style="color: {{ accent }}">{{ sign2 }}</span></button></h3><p style="margin: var(--space-xs) 0 0; max-width: 70ch">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><a class="repo" href="https://github.com/biancashiromoto" aria-label="{{ gh2 }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg>{{ gh }}</a></div><sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}"><div class="shot" role="img" aria-label="{{ shot }}">{{ shot }}</div><p style="margin: 0; font-size: 14px; color: #8f9996">Lorem · Ipsum · Dolor</p></sc-if></article>
+<article style="display: flex; flex-direction: column; gap: var(--space-md); border-top: 1px solid #1d2321; padding-top: var(--space-md)"><div style="display: flex; flex-direction: column"><h3 style="margin: 0; font-size: 24px; line-height: 1.4; color: #fff"><button type="button" class="head" onClick="{{ toggleP1 }}" aria-expanded="{{ p1 }}"><span>{{ n1 }}</span><span aria-hidden="true" style="color: {{ accent }}">{{ sign1 }}</span></button></h3><p style="margin: var(--space-xs) 0 0; max-width: 70ch">{{ d1 }}</p><a class="repo" href="https://github.com/biancashiromoto/tanstack-router" aria-label="{{ gh1 }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg>{{ gh }}</a></div><sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}"><ul role="list" class="tags" aria-label="{{ tagsLabel }}"><li>React</li><li>TypeScript</li><li>TanStack Router</li><li>TanStack Query</li><li>Material UI</li></ul><div class="shot" role="img" aria-label="{{ shot }}">{{ shot }}</div></sc-if></article>
+<article style="display: flex; flex-direction: column; gap: var(--space-md); border-top: 1px solid #1d2321; padding-top: var(--space-md)"><div style="display: flex; flex-direction: column"><h3 style="margin: 0; font-size: 24px; line-height: 1.4; color: #fff"><button type="button" class="head" onClick="{{ toggleP2 }}" aria-expanded="{{ p2 }}"><span>{{ n2 }}</span><span aria-hidden="true" style="color: {{ accent }}">{{ sign2 }}</span></button></h3><p style="margin: var(--space-xs) 0 0; max-width: 70ch">{{ d2 }}</p><a class="repo" href="https://github.com/biancashiromoto/react-clock" aria-label="{{ gh2 }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg>{{ gh }}</a></div><sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}"><ul role="list" class="tags" aria-label="{{ tagsLabel }}"><li>React</li><li>TypeScript</li><li>date-fns</li><li>Vitest</li></ul><div class="shot" role="img" aria-label="{{ shot }}">{{ shot }}</div></sc-if></article>
+<article style="display: flex; flex-direction: column; gap: var(--space-md); border-top: 1px solid #1d2321; padding-top: var(--space-md)"><div style="display: flex; flex-direction: column"><h3 style="margin: 0; font-size: 24px; line-height: 1.4; color: #fff"><button type="button" class="head" onClick="{{ toggleP3 }}" aria-expanded="{{ p3 }}"><span>{{ n3 }}</span><span aria-hidden="true" style="color: {{ accent }}">{{ sign3 }}</span></button></h3><p style="margin: var(--space-xs) 0 0; max-width: 70ch">{{ d3 }}</p><a class="repo" href="https://github.com/biancashiromoto/react-tic-tac-toe" aria-label="{{ gh3 }}"><svg aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: currentColor"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg>{{ gh }}</a></div><sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}"><ul role="list" class="tags" aria-label="{{ tagsLabel }}"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vitest</li></ul><div class="shot" role="img" aria-label="{{ shot }}">{{ shot }}</div></sc-if></article>
 </section>
 <button type="button" class="next" onClick="{{ next }}" aria-label="{{ toJourney }}"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" aria-hidden="true"><path d="M2 2l12 12L26 2" stroke="#f0662e" stroke-width="2"></path></svg></button>
 </div>
@@ -197,25 +177,46 @@ body{margin:0;background:#050604}
 </section>
 </div>
 </main>
-<footer style="margin-top: auto; padding-bottom: var(--space-xs)"><div aria-hidden="true" style="height: 1px; margin: 0 calc(50% - 50cqw); background: linear-gradient(90deg,transparent,#35b5c9 20%,#f0662e 80%,transparent)"></div><div aria-hidden="true" style="height: 16px; margin: 0 4% -16px; background: linear-gradient(90deg,#35b5c9,#f0662e); filter: blur(12px); opacity: .22; border-radius: 50%; transform: translateY(-8px); pointer-events: none"></div><nav class="foot"><a href="https://github.com/biancashiromoto">GitHub</a><span aria-hidden="true">•</span><a href="https://www.linkedin.com/in/bshiromoto/">LinkedIn</a><span aria-hidden="true">•</span><a href="https://drive.google.com/drive/folders/19pl7eV91_RF0g679ZTmB1W28aEshIJCO?usp=sharing" aria-label="{{ cvName }}">CV</a></nav></footer>
+<footer style="margin-top: auto; padding-bottom: var(--space-xs)"><div aria-hidden="true" style="height: 1px; margin: 0 calc(50% - 50cqw); background: linear-gradient(90deg,transparent,#35b5c9 20%,#f0662e 80%,transparent)"></div><div aria-hidden="true" style="height: 16px; margin: 0 4% -16px; background: linear-gradient(90deg,#35b5c9,#f0662e); filter: blur(12px); opacity: .22; border-radius: 50%; transform: translateY(-8px); pointer-events: none"></div><nav class="foot"><a href="https://github.com/biancashiromoto">GitHub</a><span aria-hidden="true">•</span><a href="https://www.linkedin.com/in/bshiromoto/">LinkedIn</a><span aria-hidden="true">•</span><a href="mailto:b.shiromoto.bs@gmail.com">b.shiromoto.bs@gmail.com</a></nav></footer>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["pt","en"],"default":"pt"},"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
+componentDidMount() {
+this.esc = (e) => {
+if (e.key !== 'Escape') return;
+const w = document.activeElement && document.activeElement.closest('.cvw');
+if (w) w.querySelector('button').focus();
+if (this.state && this.state.menu) this.setState({ menu: false });
+this.setState({ tipOff: true });
+};
+this.out = (e) => { if (this.state && this.state.menu && !(e.target.closest && e.target.closest('.cvw'))) this.setState({ menu: false }); };
+document.addEventListener('pointerdown', this.out);
+document.addEventListener('focusin', this.out);
+document.addEventListener('keydown', this.esc);
+this.pin = (e) => {
+const s = e.target;
+if (!s.classList || !s.classList.contains('screens')) return;
+const pinned = s.querySelector('.screen.first').getBoundingClientRect().bottom <= s.getBoundingClientRect().top + 61;
+if (pinned !== !!(this.state && this.state.pinned)) this.setState({ pinned });
+};
+document.addEventListener('scroll', this.pin, true);
+}
+componentWillUnmount() { document.removeEventListener('keydown', this.esc); document.removeEventListener('scroll', this.pin, true); document.removeEventListener('pointerdown', this.out); document.removeEventListener('focusin', this.out); }
 renderVals() {
+const tipOff = !!(this.state && this.state.tipOff);
+const tipOn = () => { if (this.state && this.state.tipOff) this.setState({ tipOff: false }); };
+const menu = !!(this.state && this.state.menu);
 const lang = (this.state && this.state.lang) || this.props.lang || 'pt';
 const pt = lang === 'pt';
-const T = {"pt": {"h": "Projetos", "gh": "ver no GitHub", "gh1": "ver no GitHub: Recebimentos e contas pelo WhatsApp", "gh2": "ver no GitHub: Lorem ipsum", "shot": "imagem do projeto", "title": "Recebimentos e contas pelo WhatsApp", "desc": "Mensagens em um grupo registram e consultam recebimentos no Notion e marcam contas como pagas no Google Calendar.", "whyH": "Por que criei", "why": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.", "t1": "novo recebimento", "t2": "conta paga", "t3": "consulta", "video": "lorem ipsum", "rec": "registro no Notion", "cal": "evento no Google Calendar", "note": "Registros com dados fictícios", "how": "como funciona", "kC": "Clínica", "kV": "Valor", "kD": "Data", "kM": "Mês", "kS": "Status", "kB": "Conta", "kDue": "Vencimento", "kR": "Lembretes", "kP": "Paga em", "month": "Março", "pend": "Pendente", "paid": "Recebido", "billPaid": "Paga", "removed": "removidos", "new": "registro criado", "upd": "status alterado", "found": "3 pendentes em março", "marked": "evento marcado como pago", "v450": "R$ 450,00", "v300": "R$ 300,00", "v520": "R$ 520,00", "v120": "R$ 120,00", "d12": "12/03", "d10": "10/03", "d09": "09/03"}, "en": {"h": "Projects", "gh": "view on GitHub", "gh1": "view on GitHub: Income and bills on WhatsApp", "gh2": "view on GitHub: Lorem ipsum", "shot": "project image", "title": "Income and bills on WhatsApp", "desc": "Messages in a group chat log and look up income in Notion, and mark bills as paid in Google Calendar.", "whyH": "Why I built it", "why": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.", "t1": "new income", "t2": "bill paid", "t3": "question", "video": "lorem ipsum", "rec": "Notion record", "cal": "Google Calendar event", "note": "Records use made-up data", "how": "how it works", "kC": "Clinic", "kV": "Amount", "kD": "Date", "kM": "Month", "kS": "Status", "kB": "Bill", "kDue": "Due date", "kR": "Reminders", "kP": "Paid on", "month": "March", "pend": "Pending", "paid": "Received", "billPaid": "Paid", "removed": "removed", "new": "record created", "upd": "status changed", "found": "3 pending in March", "marked": "event marked as paid", "v450": "R$450.00", "v300": "R$300.00", "v520": "R$520.00", "v120": "R$120.00", "d12": "Mar 12", "d10": "Mar 10", "d09": "Mar 9"}};
-const ex = (this.state && this.state.ex) || 1;
-const open = !!(this.state && this.state.open);
+const T = {"pt": {"h": "Projetos", "gh": "ver no GitHub", "gh1": "ver no GitHub: TanStack Market", "gh2": "ver no GitHub: React Clock", "shot": "imagem do projeto", "n1": "TanStack Market", "d1": "Loja fictícia que criei para aprender roteamento com TanStack Router e ver como ele se comporta junto com o TanStack Query.", "n2": "React Clock", "d2": "Relógio que criei para a minha página no Notion. Começa no tema do sistema e permite alternar entre claro e escuro.", "n3": "Jogo da velha", "d3": "Jogo para duas pessoas que fiz para treinar lógica quando estava aprendendo a programar.", "gh3": "ver no GitHub: Jogo da velha", "tagsLabel": "Tecnologias"}, "en": {"h": "Projects", "gh": "view on GitHub", "gh1": "view on GitHub: TanStack Market", "gh2": "view on GitHub: React Clock", "shot": "project image", "n1": "TanStack Market", "d1": "A mock store I built to learn routing with TanStack Router and see how it works alongside TanStack Query.", "n2": "React Clock", "d2": "A clock I built for my Notion page. It starts with the system theme and lets you switch between light and dark.", "n3": "Tic-Tac-Toe", "d3": "A two-player game I built to practice programming logic while learning to code.", "gh3": "view on GitHub: Tic-Tac-Toe", "tagsLabel": "Technologies"}};
 const accent = '#f0662e';
 const next = (e) => e.currentTarget.closest('[data-screen]').nextElementSibling.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-const tabs = {};
-[1,2,3].forEach((n) => { tabs['ex'+n] = ex === n; tabs['u'+n] = ex === n ? accent : 'transparent'; tabs['c'+n] = ex === n ? '#fff' : '#8f9996'; tabs['pick'+n] = () => this.setState({ ex: n }); });
 const p1 = (this.state && this.state.p1) ?? true;
 const p2 = !!(this.state && this.state.p2);
-return { p1, p2, sign1: p1 ? '−' : '+', sign2: p2 ? '−' : '+', toggleP1: () => this.setState({ p1: !p1 }), toggleP2: () => this.setState({ p2: !p2 }), next, toAbout: pt ? 'Ir para Sobre mim' : 'Go to About me', cvName: pt ? 'CV (currículo)' : 'CV (resume)', toProjects: pt ? 'Ir para Projetos' : 'Go to Projects', toJourney: pt ? 'Ir para Minha trajetória' : 'Go to My journey', status: T[pt ? 'pt' : 'en'][['new', 'marked', 'found'][ex - 1]], ...T[pt ? 'pt' : 'en'], ...tabs, pt, en: !pt, docLang: pt ? 'pt-BR' : 'en', accent, knob: pt ? 'flex-end' : 'flex-start', langLabel: pt ? 'Idioma' : 'Language', flowLabel: pt ? 'Diagrama do fluxo' : 'Flow diagram', setPt: () => this.setState({ lang: 'pt' }), setEn: () => this.setState({ lang: 'en' }), open, sign: open ? '−' : '+', toggleHow: () => this.setState({ open: !open }) };
+const p3 = !!(this.state && this.state.p3);
+return { p1, p2, sign1: p1 ? '−' : '+', sign2: p2 ? '−' : '+', p3, sign3: p3 ? '−' : '+', toggleP3: () => this.setState({ p3: !p3 }), toggleP1: () => this.setState({ p1: !p1 }), toggleP2: () => this.setState({ p2: !p2 }), next, toAbout: pt ? 'Ir para Sobre mim' : 'Go to About me', cvName: pt ? 'CV (currículo)' : 'CV (resume)', tipOn, tipClass: tipOff ? 'off' : '', cvTip: pt ? 'Currículo' : 'Resume', menu, menuOpen: menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !menu }), cvTipClass: (menu || tipOff) ? 'off' : '', barClass: this.state && this.state.pinned ? 'pinned' : '', ghName: pt ? 'GitHub (abre em nova guia)' : 'GitHub (opens in a new tab)', liName: pt ? 'LinkedIn (abre em nova guia)' : 'LinkedIn (opens in a new tab)', toProjects: pt ? 'Ir para Projetos' : 'Go to Projects', toJourney: pt ? 'Ir para Minha trajetória' : 'Go to My journey', ...T[pt ? 'pt' : 'en'], pt, en: !pt, docLang: pt ? 'pt-BR' : 'en', accent, knob: pt ? 'flex-end' : 'flex-start', langLabel: pt ? 'Idioma' : 'Language', setPt: () => this.setState({ lang: 'pt' }), setEn: () => this.setState({ lang: 'en' }) };
 }
 }
 </script>
