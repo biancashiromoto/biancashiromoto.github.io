@@ -20,3 +20,10 @@ Cópia do protótipo feito no Claude Design, versão 1797969472-49ee, baixada em
 | `Tablet-retrato.dc.html`, `Tablet-paisagem.dc.html`, `Widescreen.dc.html` | outros tamanhos |
 | `canvas.json` | organização das telas no Claude Design |
 | `imagens/notebook.jpg` | imagem do notebook |
+
+## Alterações nesta cópia
+
+- 2026-12-22: retirados identificadores (princípio VI da constituição). Os links da pasta do
+  Drive no menu do CV viraram os caminhos dos PDFs da spec (`/cv/bianca-shiromoto-cv-pt.pdf`
+  e `/cv/bianca-shiromoto-cv-en.pdf`), e a referência interna do Claude Design à imagem do
+  notebook virou `imagens/notebook.jpg`.

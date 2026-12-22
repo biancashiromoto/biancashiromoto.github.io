@@ -302,8 +302,8 @@ abrir os dois currículos pelo menu do CV.
   porque o botão só abre o menu.
 - **Telefone nos PDFs**: a dona decidiu manter o telefone nos currículos, permitido pela
   exceção do princípio VI (constituição v1.1.0); fora dos PDFs, a proibição continua.
-- **Endereços dos PDFs**: o protótipo ainda aponta os itens do menu para a pasta do Drive;
-  a spec substitui isso pelos PDFs no próprio site (FR-025).
+- **Endereços dos PDFs**: a cópia do protótipo em `design/` já aponta os itens do menu para
+  os PDFs no próprio site (FR-025), no lugar da antiga pasta do Drive.
 - **Foto**: por causa do FR-007, a foto é uma cópia guardada no próprio site, e não carregada
   do GitHub a cada visita. Isso também evita enviar o IP de quem visita ao GitHub e deixa o
   identificador numérico da conta fora do código. Se a dona trocar a foto no GitHub, a cópia
