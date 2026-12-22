@@ -1,50 +1,169 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (template) → 1.0.0
+- Modified principles: n/a (primeira versão; placeholders do template substituídos)
+- Added principles:
+  I. Spec antes do código (INEGOCIÁVEL)
+  II. Stack fixa e dependências justificadas
+  III. Acessibilidade WCAG 2.2 AA verificável
+  IV. Design minimalista guiado pelo protótipo V2
+  V. Simplicidade
+  VI. Privacidade (INEGOCIÁVEL)
+  VII. Branch sem deploy (INEGOCIÁVEL)
+  VIII. Projeto do zero (INEGOCIÁVEL)
+- Added sections: Restrições técnicas e fontes de verdade; Fluxo de trabalho e portões de qualidade
+- Removed sections: nenhuma
+- Templates (.specify/templates/*): não alterados; leem a constituição em tempo de execução
+- Follow-up TODOs:
+  - Quando a action de deploy for ajustada (branch development), confirmar o texto do
+    princípio VII (emenda PATCH se só o nome da branch mudar).
+-->
+
+# Constituição do Portfólio V2 (biancashiromoto.github.io)
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec antes do código (INEGOCIÁVEL)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Nenhuma linha de implementação é escrita sem `spec.md`, `plan.md` e `tasks.md` da feature
+  aprovados pela dona do projeto (Bianca).
+- A aprovação é explícita na conversa e fica registrada no próprio arquivo com a linha
+  `Aprovado por: Bianca em AAAA-MM-DD`. Sem essa linha nos três artefatos,
+  `/speckit-implement` MUST NOT ser executado.
+- Toda alteração relevante em um artefato aprovado invalida a aprovação dele e exige nova
+  revisão.
+- O código é gerado pelo agente; a dona revisa e não escreve código manualmente.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Por quê**: o objetivo do projeto é testar spec-driven development; o portão de revisão
+humana é o que dá valor ao experimento.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Stack fixa e dependências justificadas
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Stack: Vite, React 19, TypeScript, SCSS, Vitest e GitHub Pages.
+- O site é estático. MUST NOT existir back-end, servidor próprio, banco de dados ou função
+  serverless.
+- Toda dependência fora da lista de pré-aprovadas (seção "Restrições técnicas") MUST ter,
+  no `plan.md`, uma justificativa com: problema resolvido, alternativas avaliadas (incluindo
+  "sem dependência"), tamanho/custo e manutenção do pacote.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Por quê**: menos dependências significa menos manutenção, menos superfície de ataque e
+um site estático que o GitHub Pages serve sem configuração extra.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Acessibilidade WCAG 2.2 AA verificável
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Toda feature MUST cumprir WCAG 2.2 nível AA.
+- Verificação automática obrigatória: testes de componente com axe (Vitest) e testes no
+  navegador com Playwright + axe. Violações de axe fazem o teste falhar.
+- Verificação manual obrigatória antes de concluir cada feature: roteiro versionado em
+  Markdown cobrindo navegação só por teclado, leitor de tela (NVDA e/ou VoiceOver) e zoom
+  de 200%. O roteiro preenchido é anexado à feature.
+- O site é bilíngue (PT | EN): o atributo `lang` da página e o título da aba MUST
+  acompanhar o idioma ativo.
+- `prefers-reduced-motion` MUST desligar as animações.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Por quê**: ferramentas automáticas pegam só parte dos problemas; o roteiro manual cobre
+o resto.
+
+### IV. Design minimalista guiado pelo protótipo V2
+
+- A referência visual e de comportamento é o protótipo V2 em `design/` (ver
+  `design/README.md`). Os tokens de cor, tipografia, espaço, raio e medidas estão em
+  `design/Doc-fundamentos.dc.html` e `design/Doc-comportamento.dc.html`.
+- O protótipo é referência, não código: os arquivos `.dc.html` MUST NOT ser copiados para
+  o código-fonte. A implementação reescreve tokens e componentes em SCSS/React.
+- Valores visuais MUST vir dos tokens; números soltos só para os casos que o próprio
+  protótipo deixa fora da escala (ajustes de 1–2px, medidas de componente).
+- Em conflito, a spec aprovada vale mais que o protótipo; o desvio é registrado na spec.
+
+**Por quê**: uma fonte única de tokens mantém o visual consistente e torna a revisão
+objetiva.
+
+### V. Simplicidade
+
+- Antes de criar uma solução, o `plan.md` MUST registrar se já existe uma solução pronta
+  (recurso nativo do navegador, CSS, React, Vite ou pacote já aprovado).
+- Preferir o recurso nativo a uma biblioteca, e o código direto a uma abstração.
+  Abstrações, camadas ou configuração "para o futuro" MUST NOT ser criadas sem um uso
+  atual na spec.
+- Complexidade adicional só entra com justificativa na seção de complexidade do plano.
+
+**Por quê**: é um portfólio estático; overengineering custa revisão e manutenção sem
+benefício para quem visita.
+
+### VI. Privacidade (INEGOCIÁVEL)
+
+- Permitido no site: dados públicos da dona (nome, links de GitHub e LinkedIn, e-mail de
+  contato).
+- Proibido em qualquer lugar (site, repositório, specs, testes, capturas, vídeos, commits):
+  telefone, endereços IP, URLs de webhook, IDs internos, tokens, chaves e segredos.
+- Exemplos, demos, capturas de tela e vídeos MUST usar apenas dados fictícios.
+- Toda tarefa que adiciona mídia ou dados de exemplo MUST incluir a verificação desses
+  itens.
+
+**Por quê**: o repositório e o site são públicos; o que for publicado não volta atrás.
+
+### VII. Branch sem deploy (INEGOCIÁVEL)
+
+- A branch `portfolio-v2` MUST NOT publicar o site: nenhum workflow pode fazer deploy a
+  partir dela, e nenhuma tarefa cria ou altera workflow de deploy sem pedido explícito da
+  dona.
+- O deploy sai só da branch de publicação configurada pela dona (hoje a principal). A
+  mudança de qual branch publica é decisão da dona, feita fora do fluxo das features.
+- A v2 só vai ao ar por merge aprovado pela dona na branch de publicação.
+- Workflows de CI que só testam (sem publicar) são permitidos na `portfolio-v2`.
+
+**Por quê**: o site atual continua no ar enquanto a v2 é construída.
+
+### VIII. Projeto do zero (INEGOCIÁVEL)
+
+- A v2 é um projeto novo. O agente MUST NOT ler, consultar ou copiar código, histórico ou
+  arquivos da branch principal (nem de outras branches antigas).
+- As únicas referências são as specs aprovadas e o protótipo V2 em `design/`. O conteúdo
+  (textos, imagens) vem do protótipo ou da dona.
+
+**Por quê**: garante que o experimento mede o spec-driven development, não a reutilização
+do código antigo.
+
+## Restrições técnicas e fontes de verdade
+
+- **Dependências pré-aprovadas** (não exigem justificativa no plano): as da stack (`vite`,
+  `@vitejs/plugin-react`, `react`, `react-dom`, `typescript`, `sass`, `vitest`, os tipos
+  `@types/react` e `@types/react-dom`); para testes, `@testing-library/react`, `jsdom`
+  (ambiente DOM do Vitest), `vitest-axe` / `axe-core`, `@playwright/test` e
+  `@axe-core/playwright`.
+- **Fontes de verdade, em ordem de prioridade**: esta constituição → spec aprovada da
+  feature → protótipo V2 (`design/`).
+- **Idiomas**: português e inglês. Primeira visita segue o idioma do navegador (pt →
+  português, demais → inglês); a escolha manual fica salva e tem prioridade.
+- **Versões** de Node e dos pacotes são definidas no `plan.md` de cada feature, não aqui.
+
+## Fluxo de trabalho e portões de qualidade
+
+1. `/speckit-specify` → (opcional `/speckit-clarify`) → revisão e aprovação da spec.
+2. `/speckit-plan` → checagem de conformidade com esta constituição → aprovação do plano.
+3. `/speckit-tasks` → (recomendado `/speckit-analyze`) → aprovação das tarefas.
+4. `/speckit-implement` só com as três aprovações registradas (princípio I).
+
+Uma feature só é considerada concluída quando:
+
+- cada tarefa entrega código com testes (escrever testes antes não é obrigatório);
+- `vitest` e Playwright passam, incluindo as verificações de axe;
+- o build estático do Vite termina sem erro e sem aviso de tipo do TypeScript;
+- o roteiro manual de acessibilidade está preenchido;
+- a checagem de privacidade (princípio VI) foi feita;
+- a dona revisou o resultado.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constituição vale mais que qualquer outra prática ou instrução de spec/plano. Um
+  plano que viole um princípio MUST ser corrigido ou registrar a exceção justificada; os
+  princípios INEGOCIÁVEIS (I, VI, VII, VIII) não admitem exceção.
+- Emendas só com aprovação explícita da dona, via `/speckit-constitution`, registrando o
+  Sync Impact Report.
+- Versionamento semântico: MAJOR para remover ou redefinir princípio; MINOR para novo
+  princípio ou seção, ou orientação ampliada; PATCH para ajuste de redação ou de nomes
+  (por exemplo, da branch de publicação).
+- Cada `plan.md` MUST incluir a checagem de conformidade com todos os princípios; o
+  `/speckit-analyze` trata violação desta constituição como problema crítico.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
