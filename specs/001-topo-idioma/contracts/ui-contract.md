@@ -20,8 +20,8 @@ Textos entre `pt / en`.
 | Elemento | Papel | Nome acessível | Estado |
 |---|---|---|---|
 | grupo | `group` | "Idioma" / "Language" | — |
-| PT | `button` | "Português (BR)" (com `lang="pt-BR"`) | `aria-pressed` = ativo |
-| EN | `button` | "English (EN)" (com `lang="en"`) | `aria-pressed` = ativo |
+| Português | `button` | "Português", igual ao texto visível (com `lang="pt-BR"`) | `aria-pressed` = ativo |
+| English | `button` | "English", igual ao texto visível (com `lang="en"`) | `aria-pressed` = ativo |
 
 Fica preso no topo depois da primeira tela; `scroll-padding-top` de 3.75rem.
 
@@ -46,7 +46,7 @@ Tooltips são `aria-hidden` e nenhum desses elementos tem atributo `title`.
 
 | Tecla | Onde | Efeito |
 |---|---|---|
-| Tab / Shift+Tab | página | ordem: PT → EN → GitHub → LinkedIn → CV → (itens do menu, se aberto) → seta |
+| Tab / Shift+Tab | página | ordem: Português → English → GitHub → LinkedIn → CV → (itens do menu, se aberto) → seta |
 | Enter / Espaço | botões | ativa (PT, EN, CV, seta) |
 | Enter | links | abre o destino em nova guia |
 | Esc | tooltip visível | esconde o tooltip; foco não muda |

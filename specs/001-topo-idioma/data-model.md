@@ -41,7 +41,7 @@ Mesmas chaves nos dois idiomas, garantidas pelo tipo. Textos de conteúdo vêm d
 | `aboutLabel` | Sobre mim | About me |
 
 Textos fixos, iguais nos dois idiomas: nome ("Bianca Shiromoto"), "GitHub", "LinkedIn", "CV",
-"PT", "EN", e os rótulos das opções do seletor ("Português (BR)", "English (EN)") e do menu ("Português (BR)", "English"), sempre no
+e os rótulos das opções do seletor ("Português", "English") e do menu ("Português (BR)", "English"), sempre no
 próprio idioma.
 
 ## ContactLink

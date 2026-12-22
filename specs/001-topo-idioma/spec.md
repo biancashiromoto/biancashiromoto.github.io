@@ -26,7 +26,11 @@ qualidade, tratados em FR-030)
   como em qualquer clique fora dele ou saída com Tab.
 - Q: Qual o nome anunciado das opções do seletor de idioma (análise, 2026-12-22)? → A:
   "Português (BR)" e "English (EN)"; o texto visível continua "PT" e "EN". No menu do CV, a
-  opção em português também é "Português (BR)".
+  opção em português também é "Português (BR)". **Substituída na implementação (abaixo).**
+- Q: Os nomes "Português (BR)" / "English (EN)" com o texto visível "PT" / "EN" falham na
+  WCAG 2.5.3 (o nome acessível precisa conter o texto visível); o que usar (implementação,
+  2026-12-22)? → A: o seletor mostra "Português" e "English" por extenso, e o nome
+  anunciado é o próprio texto. O menu do CV continua com "Português (BR)" e "English".
 - Q: Qual deve ser o texto alternativo da foto de perfil? → A: "Foto de Bianca Shiromoto" /
   "Photo of Bianca Shiromoto".
 
@@ -179,7 +183,8 @@ abrir os dois currículos pelo menu do CV.
 - **FR-010**: O idioma da página informado ao navegador e às tecnologias assistivas MUST
   mudar junto com a troca, para que o leitor de tela pronuncie no idioma certo.
 - **FR-011**: O seletor MUST indicar visual e programaticamente qual idioma está ativo, e
-  cada opção MUST ser anunciada no próprio idioma ("Português (BR)", "English (EN)").
+  cada opção MUST aparecer e ser anunciada no próprio idioma ("Português", "English"),
+  com o nome anunciado igual ao texto visível.
 - **FR-012**: A escolha manual MUST ser lembrada no mesmo navegador e ter prioridade sobre o
   idioma do navegador nas visitas seguintes.
 - **FR-013**: Se não for possível lembrar a escolha, a troca MUST continuar funcionando na
@@ -310,7 +315,8 @@ abrir os dois currículos pelo menu do CV.
   do site é atualizada à mão.
 - **Título da aba**: "Bianca Shiromoto · Desenvolvedora Front-end" / "Bianca Shiromoto ·
   Front-end Developer".
-- **Seletor de idioma**: segue o protótipo (duas opções, PT | EN, com a ativa destacada),
+- **Seletor de idioma**: segue o protótipo (duas opções com a ativa destacada), mas com os
+  nomes por extenso, "Português | English", em vez de "PT | EN" (WCAG 2.5.3),
   não um botão único que alterna.
 - **Idioma do navegador**: considera só a primeira língua preferida.
 - **Fonte**: a forma de carregar a fonte JetBrains Mono (o protótipo usa um serviço externo)

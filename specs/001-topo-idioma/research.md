@@ -20,7 +20,7 @@ Versões conferidas no registro do npm e em nodejs.org em 2026-12-22.
 | @vitejs/plugin-react | 6.4.x | exige vite ^8 |
 | react, react-dom | 19.3.x | |
 | typescript | **6.0.x** | a 7.x existe, mas o `typescript-eslint` 8.77 aceita só `<6.1` |
-| sass | 2.3.x | |
+| sass | **1.109.x** | a 2.x existe, mas o Vite 8 declara `sass@^1.70.0` (ajuste na implementação, 2026-12-22) |
 | vitest, @vitest/coverage-v8 | 5.1.x | |
 | jsdom | 31.x | |
 | @playwright/test | 1.66.x | |

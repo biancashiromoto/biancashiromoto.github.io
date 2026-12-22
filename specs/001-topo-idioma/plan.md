@@ -25,7 +25,7 @@ Husky, Vitest com 80% de cobertura, Playwright e axe.
 **Language/Version**: TypeScript 6.0 (não 7: compatibilidade com `typescript-eslint`, ver
 [research.md](./research.md) R2); Node 26 LTS
 
-**Primary Dependencies**: React 19.3, Vite 8.4, Sass 2.3, `@fontsource/jetbrains-mono`
+**Primary Dependencies**: React 19.3, Vite 8.4, Sass 1.109 (ver research.md R2), `@fontsource/jetbrains-mono`
 
 **Storage**: `localStorage` (só a preferência de idioma); arquivos estáticos em `public/`
 
