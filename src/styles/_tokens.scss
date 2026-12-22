@@ -1,0 +1,59 @@
+// Tokens do protótipo V2 (design/Doc-fundamentos.dc.html e design/Doc-comportamento.dc.html).
+:root {
+  // Cores
+  --color-bg: #050604;
+  --color-surface: #121514;
+  --color-surface-chip: #151a18;
+  --color-divider: #1d2321;
+  --color-border: #252c2a;
+  --color-track: #2a302e;
+  --color-connector: #4a524f;
+  --color-text-strong: #ffffff;
+  --color-text-soft: #e8e8e8;
+  --color-text: #bfc3c1;
+  --color-text-meta: #a3ada9;
+  --color-text-muted: #8f9996;
+  --color-accent: #f0662e;
+  --color-interactive: #35b5c9;
+
+  // Tipografia
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-name: clamp(1.375rem, 7.2cqw, 2.125rem);
+  --font-size-name-wide: clamp(1.5rem, 8.5cqw, 2.125rem);
+
+  // Raios
+  --radius-focus: 0.25rem;
+  --radius-chip: 0.5rem;
+  --radius-node: 0.5rem;
+  --radius-media: 1rem;
+
+  // Espaços
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  // Medidas
+  --size-content: 48rem;
+  // Topo no computador: cresce com a tela para a bio não ficar estreita e alta demais.
+  --size-content-wide: clamp(48rem, 85vw, 80rem);
+  // Teto da coluna da bio (≈ 60 caracteres por linha a 1.125rem).
+  --size-bio: 42rem;
+  // Altura máxima do notebook no topo do computador.
+  --size-laptop: 24rem;
+  --size-margin: 1.5rem;
+  --size-touch: 2.75rem;
+  --size-bar: 3.75rem;
+
+  // Movimento
+  --duration-hover: 0.2s;
+}

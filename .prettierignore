@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+design
+.specify
+.claude
+specs
+package-lock.json
+*.pdf

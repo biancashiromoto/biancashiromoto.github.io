@@ -1,0 +1,104 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-bar);
+
+  // Depois da primeira tela, o seletor fica preso no topo (FR-014).
+  &[data-pinned="true"] {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--color-bg);
+    box-shadow: 0 1px 0 var(--color-divider);
+  }
+}
+
+.main {
+  max-width: var(--size-content-wide);
+  margin: 0 auto;
+  padding: 0 var(--size-margin);
+}
+
+// Computador: nome + bio lado a lado, notebook abaixo (ordem do DOM = ordem de leitura;
+// só o notebook, decorativo, muda de lugar). A primeira tela tem altura fixa: intro e bio
+// ficam no tamanho natural e o notebook encolhe para caber no que sobra, até o tamanho
+// máximo dele. Quando sobra altura, o conjunto fica centralizado na vertical.
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, var(--size-bio));
+  grid-template-rows: auto minmax(0, var(--size-laptop));
+  align-content: center;
+  grid-template-areas:
+    "intro bio"
+    "laptop laptop";
+  justify-content: center;
+  // Sem espaço extra: a própria imagem do notebook já tem fundo escuro acima dele.
+  row-gap: 0;
+  align-items: center;
+  height: calc(100svh - var(--size-bar));
+  margin-inline: calc(-1 * var(--space-lg));
+  padding-bottom: var(--space-lg);
+  scroll-snap-align: start;
+}
+
+.firstScreen {
+  display: contents;
+}
+
+// Marcador invisível que cobre a primeira tela inteira (observado por usePinnedAfter).
+.firstScreenArea {
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+@media (min-width: 75rem) and (max-height: 56.25rem) {
+  .top {
+    padding-top: var(--space-2xl);
+  }
+}
+
+// Tela muito baixa: altura fixa cortaria o texto; volta a crescer com o conteúdo e rolar.
+@media (max-height: 33.75rem) {
+  .top {
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: calc(100svh - var(--size-bar));
+  }
+}
+
+// Celular e tablet: topo com notebook na primeira tela; bio numa tela própria.
+@container (max-width: 53.75rem) {
+  .main {
+    padding: 0 var(--space-xl);
+  }
+
+  .top {
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin-inline: 0;
+    padding-bottom: 0;
+  }
+
+  .firstScreen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--size-bar));
+    scroll-snap-align: start;
+  }
+
+  .firstScreenArea {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (min-width: 37.5rem) and (max-width: 53.75rem) and (orientation: portrait) {
+  .main {
+    padding: 0 calc(var(--space-2xl) + var(--space-lg));
+  }
+}

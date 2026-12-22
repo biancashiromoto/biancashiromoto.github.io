@@ -1,0 +1,39 @@
+// O elemento que contém o tooltip precisa de `position: relative`.
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-2xs));
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface-chip);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(calc(-50% + var(--shift-x, 0px)));
+  visibility: hidden;
+
+  // Ponte invisível até o elemento: o ponteiro passa para o tooltip sem fechá-lo.
+  &::after {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: var(--space-2xs);
+    content: "";
+  }
+
+  &[data-visible="true"] {
+    visibility: visible;
+  }
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}

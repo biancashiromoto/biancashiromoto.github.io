@@ -1,0 +1,73 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--size-touch);
+  padding: 0 var(--space-md);
+  border: 0;
+  background: none;
+  color: var(--color-text-strong);
+  font-family: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--duration-hover);
+
+  &:focus-visible {
+    color: var(--color-interactive);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-interactive);
+    }
+  }
+}
+
+.caret {
+  font-size: var(--font-size-sm);
+}
+
+// Alinhado à esquerda do botão; --shift-x o desloca se passaria da borda da tela.
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  padding: var(--space-2xs) 0;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface-chip);
+  list-style: none;
+  transform: translateX(var(--shift-x, 0px));
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-touch);
+    padding: 0 var(--space-sm);
+    color: var(--color-text-soft);
+    font-size: var(--font-size-base);
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:focus-visible {
+      color: var(--color-interactive);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-interactive);
+      }
+    }
+  }
+}
