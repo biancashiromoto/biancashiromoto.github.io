@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tanstack-market",
+    "title": { "pt": "TanStack Market", "en": "TanStack Market" },
+    "description": {
+      "pt": "Loja fictícia que criei para aprender roteamento com TanStack Router e ver como ele se comporta junto com o TanStack Query.",
+      "en": "A mock store I built to learn routing with TanStack Router and see how it works alongside TanStack Query."
+    },
+    "tags": ["React", "TypeScript", "TanStack Router", "TanStack Query", "Material UI"],
+    "repoUrl": "https://github.com/biancashiromoto/tanstack-router"
+  },
+  {
+    "id": "react-clock",
+    "title": { "pt": "React Clock", "en": "React Clock" },
+    "description": {
+      "pt": "Relógio que criei para a minha página no Notion. Começa no tema do sistema e permite alternar entre claro e escuro.",
+      "en": "A clock I built for my Notion page. It starts with the system theme and lets you switch between light and dark."
+    },
+    "tags": ["React", "TypeScript", "date-fns", "Vitest"],
+    "repoUrl": "https://github.com/biancashiromoto/react-clock"
+  },
+  {
+    "id": "react-tic-tac-toe",
+    "title": { "pt": "Jogo da velha", "en": "Tic-Tac-Toe" },
+    "description": {
+      "pt": "Jogo para duas pessoas que fiz para treinar lógica quando estava aprendendo a programar.",
+      "en": "A two-player game I built to practice programming logic while learning to code."
+    },
+    "tags": ["React", "TypeScript", "Tailwind CSS", "Vitest"],
+    "repoUrl": "https://github.com/biancashiromoto/react-tic-tac-toe"
+  }
+]
